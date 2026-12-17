@@ -65,6 +65,8 @@ function luminancia(hex) {
 }
 
 const fotoDe = p => p.foto || `img/${slug(p.categoria)}.svg`;
+// fotos locais em img/fotos/ tem miniatura quadrada em img/fotos/mini/ para a lista
+const miniDe = p => /^img\/fotos\/[^/]+$/.test(p.foto) ? p.foto.replace('img/fotos/', 'img/fotos/mini/') : fotoDe(p);
 
 // imagens quebradas viram a logo da loja
 document.addEventListener('error', e => {
@@ -114,29 +116,54 @@ function cartao(p) {
       <p class="produto-desc">${esc(p.descricao)}</p>
       <span class="produto-preco">${p.disponivel ? preco : 'Esgotado'}</span>
     </span>
-    <img class="produto-foto" src="${esc(fotoDe(p))}" alt="" loading="lazy" decoding="async" width="96" height="96">
+    <img class="produto-foto" src="${esc(miniDe(p))}" alt="" loading="lazy" decoding="async" width="96" height="96">
   </button></li>`;
 }
 
-let observador;
-function observarCategorias() {
-  observador?.disconnect();
-  const links = [...document.querySelectorAll('#categorias a')];
-  observador = new IntersectionObserver(entradas => {
-    for (const e of entradas) {
-      if (!e.isIntersecting) continue;
-      links.forEach(a => a.setAttribute('aria-current', a.hash === `#${e.target.id}` ? 'true' : 'false'));
-      const ativo = links.find(a => a.hash === `#${e.target.id}`);
-      // rola so a faixa de abas; scrollIntoView interromperia a rolagem da pagina
-      if (ativo) {
-        const faixa = ativo.closest('.categorias');
-        const li = ativo.parentElement;
-        faixa.scrollTo({ left: li.offsetLeft - (faixa.clientWidth - li.offsetWidth) / 2 });
-      }
-    }
-  }, { rootMargin: '-130px 0px -60% 0px' });
-  document.querySelectorAll('.secao').forEach(s => observador.observe(s));
+// Aba ativa: a ultima secao cujo topo ja passou da barra fixa.
+// Uma aba clicada vale ate a pessoa rolar de novo (as ultimas secoes nao chegam ao topo).
+let abaClicada = null, abaMarcada = null, quadroPendente = false;
+
+function marcarAba(id) {
+  if (id === abaMarcada) return;
+  abaMarcada = id;
+  let ativo = null;
+  document.querySelectorAll('#categorias a').forEach(a => {
+    const sim = a.hash === `#${id}`;
+    a.setAttribute('aria-current', sim ? 'true' : 'false');
+    if (sim) ativo = a;
+  });
+  // rola so a faixa de abas; scrollIntoView interromperia a rolagem da pagina
+  if (ativo) {
+    const faixa = ativo.closest('.categorias'), li = ativo.parentElement;
+    faixa.scrollTo({ left: li.offsetLeft - (faixa.clientWidth - li.offsetWidth) / 2 });
+  }
 }
+
+function atualizarAba() {
+  quadroPendente = false;
+  if (abaClicada) { marcarAba(abaClicada); return; }
+  const secoes = document.querySelectorAll('.secao');
+  if (!secoes.length) return;
+  const limite = $('.barra').getBoundingClientRect().bottom + 40;
+  let atual = secoes[0];
+  for (const s of secoes) { if (s.getBoundingClientRect().top <= limite) atual = s; else break; }
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) atual = secoes[secoes.length - 1];
+  marcarAba(atual.id);
+}
+
+function observarCategorias() { abaMarcada = null; atualizarAba(); }
+
+addEventListener('scroll', () => {
+  if (!quadroPendente) { quadroPendente = true; requestAnimationFrame(atualizarAba); }
+}, { passive: true });
+for (const ev of ['wheel', 'touchstart', 'keydown', 'mousedown']) {
+  addEventListener(ev, e => { if (!e.target.closest?.('#categorias')) abaClicada = null; }, { passive: true });
+}
+$('#categorias').addEventListener('click', e => {
+  const a = e.target.closest('a');
+  if (a) { abaClicada = a.hash.slice(1); marcarAba(abaClicada); }
+});
 
 $('#busca').addEventListener('input', e => desenharCardapio(e.target.value));
 

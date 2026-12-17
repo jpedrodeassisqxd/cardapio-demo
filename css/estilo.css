@@ -171,7 +171,7 @@ main { outline: none; }
   position: relative;
   background: var(--papel);
   padding: 22px 20px 26px;
-  filter: drop-shadow(0 6px 14px color-mix(in srgb, var(--texto) 14%, transparent));
+  box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--texto) 30%, transparent);
 }
 .comanda::before, .comanda::after {
   content: ""; position: absolute; left: 0; right: 0; height: 8px;
