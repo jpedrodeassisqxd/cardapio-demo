@@ -55,7 +55,7 @@ function aplicarLoja() {
   $('#rodape').innerHTML =
     (config.endereco ? `<p>${esc(config.endereco)}</p>` : '') +
     `<p>Pedidos confirmados pelo WhatsApp da loja. Nenhum dado fica guardado neste site.</p>` +
-    (config.demo ? `<p class="demo">Modo demonstração: loja fictícia, chave Pix e WhatsApp de exemplo.</p>` : '');
+    (config.demo ? `<p class="demo">Modo demonstração: loja fictícia e chave Pix de exemplo. Os pedidos chegam no WhatsApp do responsável pela demonstração.</p>` : '');
 }
 
 function luminancia(hex) {
@@ -462,7 +462,7 @@ function abrirPedidoEnviado() {
         <li>Envie o pedido pelo WhatsApp.</li>
         <li>A loja confirma a encomenda por lá.</li>
       </ol>`}
-    ${config.demo ? `<p class="aviso-demo">Modo demonstração: a chave Pix e o WhatsApp são de exemplo. Não pague este código.</p>` : ''}
+    ${config.demo ? `<p class="aviso-demo">Modo demonstração: a chave Pix é de exemplo. Não pague este código.</p>` : ''}
     <div class="acoes-fixas">
       <a class="botao whats" href="${esc(p.link)}" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>
     </div>
