@@ -127,7 +127,12 @@ function observarCategorias() {
       if (!e.isIntersecting) continue;
       links.forEach(a => a.setAttribute('aria-current', a.hash === `#${e.target.id}` ? 'true' : 'false'));
       const ativo = links.find(a => a.hash === `#${e.target.id}`);
-      ativo?.scrollIntoView({ block: 'nearest', inline: 'center' });
+      // rola so a faixa de abas; scrollIntoView interromperia a rolagem da pagina
+      if (ativo) {
+        const faixa = ativo.closest('.categorias');
+        const li = ativo.parentElement;
+        faixa.scrollTo({ left: li.offsetLeft - (faixa.clientWidth - li.offsetWidth) / 2 });
+      }
     }
   }, { rootMargin: '-130px 0px -60% 0px' });
   document.querySelectorAll('.secao').forEach(s => observador.observe(s));
