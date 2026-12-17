@@ -1,0 +1,17 @@
+categoria,nome,descricao,preco,variacoes,foto_url,disponivel,destaque,foto_credito
+Panetones,Panetone de frutas da casa,"Fermentação natural de 36 horas, laranja cristalizada feita aqui e uvas-passas ao rum.","89,90","1kg:89,90|500g:49,90",img/fotos/panetone-frutas.jpg,sim,sim,"Nicola, Fiumicino / Wikimedia Commons (CC BY 2.0)"
+Panetones,Panetone de pistache,Massa amanteigada com creme de pistache siciliano e cobertura crocante de pistache.,"129,90","1kg:129,90|500g:72,90",img/fotos/panetone-pistache.jpg,sim,sim,Francesc Fort / Wikimedia Commons (CC BY-SA 4.0)
+Panetones,Panetone de doce de leite,Recheio de doce de leite artesanal e cobertura de chocolate ao leite.,"94,90","1kg:94,90|500g:52,90",img/fotos/panetone-doce-de-leite.jpg,sim,não,Juan Emilio Prades Bel / Wikimedia Commons (CC BY 4.0)
+Chocotones,Chocotone meio amargo,Gotas de chocolate 54% e cobertura de chocolate meio amargo.,"84,90","1kg:84,90|500g:46,90",img/fotos/chocotone.jpg,sim,não,"Nicola, Fiumicino / Wikimedia Commons (CC BY 2.0)"
+Chocotones,Chocotone trufado de avelã,"Recheio trufado de avelã e cacau, finalizado com avelãs tostadas.","109,90","1kg:109,90|500g:59,90",img/fotos/chocotone-avela.jpg,sim,não,"Neil Conway from Oakland, USA / Wikimedia Commons (CC BY 2.0)"
+Bolos,Bolo de Natal com frutas secas,"Bolo úmido de especiarias com damasco, figo e nozes, regado ao vinho do Porto.","98,00",,img/fotos/bolo-frutas.jpg,sim,não,"James Petts from London, England / Wikimedia Commons (CC BY-SA 2.0)"
+Bolos,Tronco de Natal,"Rocambole de chocolate com creme de castanhas, decorado como tronco. Serve 10 pessoas.","142,00",,img/fotos/tronco-natal.jpg,sim,sim,Mitantig / Wikimedia Commons (CC BY-SA 4.0)
+Bolos,Bolo red velvet,Massa aveludada com recheio de cream cheese e frutas vermelhas.,"165,00","Médio (15 fatias):165,00|Grande (25 fatias):245,00",img/fotos/red-velvet.jpg,sim,não,Twon / Wikimedia Commons (CC BY 2.0)
+Tortas,Torta de nozes,"Massa amanteigada, caramelo de rapadura e nozes inteiras. Diâmetro de 24 cm.","128,00",,img/fotos/torta-nozes.jpg,sim,não,Joe Hakim / Wikimedia Commons (CC BY 2.0)
+Tortas,Cheesecake de frutas vermelhas,"Base de biscoito, creme assado e calda de frutas vermelhas da estação.","139,00",,img/fotos/cheesecake.jpg,não,não,Rexness / Wikimedia Commons (CC BY-SA 2.0)
+Tortas,Torta de limão siciliano,Creme de limão siciliano com merengue maçaricado.,"112,00",,img/fotos/torta-limao.jpg,sim,não,PDPhoto.org / Wikimedia Commons (Public domain)
+Ceia,Pernil assado com farofa,"Pernil marinado por 24 horas, assado lentamente. Acompanha farofa de castanhas.","259,00","Para 6 pessoas:259,00|Para 10 pessoas:389,00",img/fotos/pernil.jpg,sim,não,Shixart1985 / Wikimedia Commons (CC BY 2.0)
+Ceia,Arroz com amêndoas e uva-passa,"Porção de 1 kg, pronto para aquecer.","68,00",,img/fotos/arroz-amendoas.jpg,sim,não,Tamorlan / Wikimedia Commons (CC BY-SA 3.0)
+Ceia,Salpicão de frango,Porção de 1 kg com batata palha à parte para não murchar.,"74,00",,img/fotos/salpicao.jpg,sim,não,El Gran Dee / Wikimedia Commons (CC BY 2.0)
+Bebidas,Chocolate quente cremoso,"Garrafa de 1 litro, chocolate 70% e leite integral. Aquecer antes de servir.","42,00",,img/fotos/chocolate-quente.jpg,sim,não,"Dennis Wong from Hong Kong, Hong Kong / Wikimedia Commons (CC BY 2.0)"
+Bebidas,Clericot sem álcool,"Suco de uva integral com frutas picadas e espumante de maçã. Garrafa de 1,5 litro.","56,00",,img/fotos/clericot.jpg,sim,não,Sol Young / Wikimedia Commons (CC BY 2.0)

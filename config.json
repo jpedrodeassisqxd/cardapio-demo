@@ -1,0 +1,53 @@
+{
+  "demo": true,
+  "nome": "Doce Natal Confeitaria",
+  "frase": "Panetones de fermentação natural, tortas e ceia feitos na nossa cozinha.",
+  "logo": "img/logo.svg",
+  "aviso": "Encomendas de Natal até 22/12. Retiradas até a véspera, 24/12, às 14h.",
+  "cores": {
+    "marca": "#1E4636",
+    "destaque": "#A8233A",
+    "fundo": "#F7ECE8",
+    "texto": "#3A2420",
+    "detalhe": "#C49A3A"
+  },
+  "whatsapp": "5511900000000",
+  "pix": {
+    "chave": "pix-demonstracao@exemplo.com",
+    "recebedor": "Doce Natal Confeitaria",
+    "cidade": "Sao Paulo"
+  },
+  "endereco": "Rua das Amêndoas, 120 — Vila Mariana, São Paulo",
+  "planilhaCsvUrl": "",
+  "agenda": {
+    "antecedenciaHoras": 24,
+    "intervaloMinutos": 30,
+    "dataLimite": "2026-12-24",
+    "diasFechados": ["2026-12-25", "2026-12-26", "2027-01-01"],
+    "horarios": {
+      "dom": null,
+      "seg": ["10:00", "18:00"],
+      "ter": ["09:00", "19:00"],
+      "qua": ["09:00", "19:00"],
+      "qui": ["09:00", "19:00"],
+      "sex": ["09:00", "19:00"],
+      "sab": ["09:00", "14:00"]
+    }
+  },
+  "entrega": {
+    "ativa": true,
+    "bairros": [
+      { "nome": "Vila Mariana", "taxa": 8 },
+      { "nome": "Moema", "taxa": 10 },
+      { "nome": "Paraíso", "taxa": 10 },
+      { "nome": "Saúde", "taxa": 12 },
+      { "nome": "Ipiranga", "taxa": 15 },
+      { "nome": "Pinheiros", "taxa": 18 }
+    ]
+  },
+  "sinal": {
+    "modo": "opcional",
+    "percentual": 50
+  },
+  "pagamentos": ["pix", "cartao", "dinheiro"]
+}

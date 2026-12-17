@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cardápio e encomendas</title>
+  <meta name="description" content="Veja o cardápio e faça sua encomenda pelo WhatsApp.">
+  <meta name="theme-color" content="#1E4636">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="css/fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="css/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/vendor/qrcode.min.js" defer></script>
+  <script src="js/app.js" type="module"></script>
+</head>
+<body>
+  <a class="pular" href="#cardapio">Ir para o cardápio</a>
+
+  <header class="capa">
+    <img class="capa-logo" id="logo" src="img/logo.svg" alt="" width="72" height="72">
+    <div>
+      <h1 id="nome-loja">Carregando…</h1>
+      <p class="capa-frase" id="frase"></p>
+    </div>
+  </header>
+  <p class="aviso" id="aviso" hidden></p>
+
+  <nav class="barra" aria-label="Categorias">
+    <label class="busca">
+      <span class="visivel-leitor">Buscar no cardápio</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="busca" type="search" placeholder="Buscar" autocomplete="off" enterkeyhint="search">
+    </label>
+    <ul class="categorias" id="categorias"></ul>
+  </nav>
+
+  <div class="pagina">
+    <main id="cardapio" tabindex="-1">
+      <p class="carregando" id="estado">Carregando o cardápio…</p>
+    </main>
+    <aside class="comanda-lateral" id="comanda-lateral" aria-label="Seu pedido"></aside>
+  </div>
+
+  <footer class="rodape" id="rodape"></footer>
+
+  <button class="comanda-barra" id="comanda-barra" type="button" hidden>
+    <span class="cb-itens" id="cb-itens"></span>
+    <span class="cb-total" id="cb-total"></span>
+    <span class="cb-acao">Ver pedido</span>
+  </button>
+
+  <dialog class="folha" id="folha" aria-labelledby="folha-titulo">
+    <div class="folha-corpo" id="folha-corpo"></div>
+  </dialog>
+
+  <div class="avisinho" id="avisinho" role="status" aria-live="polite"></div>
+</body>
+</html>
